@@ -1,0 +1,24 @@
+services:
+  # Nosso container do Laravel
+  app:
+    build: .
+    ports:
+      - "8000:80" # Acessaremos o blog em http://localhost:8000
+    volumes:
+      - .:/var/www/html # Espelha seus arquivos locais para dentro do container
+    depends_on:
+      - db # Diz que o app só deve iniciar depois que o banco estiver pronto
+
+  # Nosso container do Banco de Dados
+  db:
+    image: mysql:8.0
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_DATABASE: sistemablog
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql # Salva os dados do banco para não perder se o container desligar
+
+volumes:
+  db_data:

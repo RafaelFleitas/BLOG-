@@ -20,7 +20,7 @@
                         <p class="card-text text-muted">
                             {{ Str::limit($post->descricao, 100) }} <!-- Limita o texto para não quebrar o card -->
                         </p>
-                        <a href="{{ route('blog.show', $post->slug) }}" class="btn btn-primary mt-auto">Ler mais</a>
+                        <a href="{{ route('noticia.show', $post->slug) }}" class="btn btn-primary mt-auto">Ler mais</a>
                     </div>
                 </div>
             </div>

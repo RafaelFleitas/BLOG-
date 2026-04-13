@@ -9,7 +9,7 @@ use App\Http\Controllers\BlogController;
 //Rotas da página de Posts
 Route::get('/', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/post/{slug}', [BlogController::class, 'show'])->name('blog.show');
-Route::get('/noticia/{slug}', [BlogController::class, 'show'])->name('blog.show');
+Route::get('/noticia/{slug}', [BlogController::class, 'show'])->name('noticia.show');
 
 //Rotas das páginas de login e registro
 Route::get('/login', [AuthController::class, 'areaLogin'])->name('login');
@@ -19,7 +19,7 @@ Route::post('/admin-registro', [AuthController::class, 'store'])->name('registro
 
 
 //Rotas protegidas do local de Admin
-Route::middleware(['auth'])->group(function() {
+Route::middleware('auth')->group(function() {
     Route::get('/admin', [AdminController::class, 'index'])->name('admin.index');
     Route::get('/admin/posts/create', [AdminController::class, 'create'])->name('admin.posts.create');
     Route::post('/admin/posts', [AdminController::class, 'store'])->name('admin.posts.store');

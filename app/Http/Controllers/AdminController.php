@@ -7,6 +7,9 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Requests\PostsRequest;
 use App\Http\Requests\PostsUpdateRequest;
+use App\Mail\PostMade;
+use App\Models\User;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class AdminController extends Controller
@@ -25,13 +28,16 @@ class AdminController extends Controller
     public function store(PostsRequest $request)
     {
         $caminhoImagem = $request->file('imagem')->store('noticias', 'public');
-        Post::create([
-        'titulo'    => $request->titulo,
-        'descricao' => $request->descricao,
-        'slug'      => Str::slug($request->titulo),
-        'imagem_caminho'  => $caminhoImagem,              
-        'user_id'   => Auth::id(),
+        $post = Post::create([
+            'titulo'    => $request->titulo,
+            'descricao' => $request->descricao,
+            'slug'      => Str::slug($request->titulo),
+            'imagem_caminho'  => $caminhoImagem,              
+            'user_id'   => Auth::id(),
         ]);
+        
+        $users = User::all();
+        Mail::to($users)->send(new PostMade($post));
 
         return redirect()->route('admin.index')->with('success', 'Notícia publicada com sucesso!');
     }
