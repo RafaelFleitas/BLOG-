@@ -31,4 +31,15 @@
         @endforelse
     </div>
 </div>
+
+<!-- Contador de Visitantes -->
+<div class="mt-5 pt-4 border-top text-center">
+    @php
+        $visit = \App\Models\PageVisit::where('page_name', 'home')->first();
+        $count = $visit ? $visit->visit_count : 0;
+    @endphp
+    <p class="text-muted">
+        <i class="fas fa-eye"></i> Visitantes: <strong>{{ $count }}</strong>
+    </p>
+</div>
 @endsection
